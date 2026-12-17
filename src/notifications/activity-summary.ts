@@ -1,5 +1,7 @@
 import { escapeMd } from "./format.js";
 import { formatUsdc } from "../stellar/decode.js";
+import type { ActivitySummaryTemplates } from "../i18n.js";
+import { ACTIVITY_SUMMARY } from "../i18n.js";
 
 export interface ActivityEvent {
   type: string;
@@ -90,18 +92,18 @@ export function buildActivitySummary(
   return summary;
 }
 
-export function activitySummaryMessage(summary: ActivitySummary): string {
+export function activitySummaryMessage(summary: ActivitySummary, t: ActivitySummaryTemplates = ACTIVITY_SUMMARY): string {
   const lines: string[] = [
-    `*Activity summary*`,
-    `Window: ${escapeMd(String(summary.window.from))} — ${escapeMd(String(summary.window.to))}`,
-    `\\- Claims created: ${escapeMd(String(summary.claimsCreated))}`,
-    `\\- Claims challenged: ${escapeMd(String(summary.claimsChallenged))}`,
-    `\\- Claims resolved: ${escapeMd(String(summary.claimsResolved))}`,
-    `\\- Squad deposits: ${escapeMd(String(summary.squadDeposits))}`,
-    `\\- Squad withdrawals: ${escapeMd(String(summary.squadWithdrawals))}`,
-    `\\- Other events: ${escapeMd(String(summary.other))}`,
-    `\\- Total stake: ${escapeMd(formatUsdc(summary.totalStake))}`,
-    `\\- Total deposit volume: ${escapeMd(formatUsdc(summary.totalDepositVolume))}`,
+    t.heading,
+    t.windowLabel(escapeMd(String(summary.window.from)), escapeMd(String(summary.window.to))),
+    `\\- ${t.claimsCreatedLabel}: ${escapeMd(String(summary.claimsCreated))}`,
+    `\\- ${t.claimsChallengedLabel}: ${escapeMd(String(summary.claimsChallenged))}`,
+    `\\- ${t.claimsResolvedLabel}: ${escapeMd(String(summary.claimsResolved))}`,
+    `\\- ${t.squadDepositsLabel}: ${escapeMd(String(summary.squadDeposits))}`,
+    `\\- ${t.squadWithdrawalsLabel}: ${escapeMd(String(summary.squadWithdrawals))}`,
+    `\\- ${t.otherLabel}: ${escapeMd(String(summary.other))}`,
+    `\\- ${t.totalStakeLabel}: ${escapeMd(formatUsdc(summary.totalStake))}`,
+    `\\- ${t.totalDepositVolumeLabel}: ${escapeMd(formatUsdc(summary.totalDepositVolume))}`,
   ];
 
   return lines.join("\n");
