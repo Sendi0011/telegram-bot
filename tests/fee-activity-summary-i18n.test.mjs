@@ -77,8 +77,9 @@ test("feeSummaryMessage — English default heading and labels", () => {
     `expected byContractHeading in:\n${msg}`);
   assert.ok(msg.includes(EN_MESSAGES.feeSummary.byRecipientHeading),
     `expected byRecipientHeading in:\n${msg}`);
-  // USDC amounts present
-  assert.ok(msg.includes("USDC"), `expected USDC amount in:\n${msg}`);
+  // formatUsdc renders amounts without a currency suffix (e.g. "0.8500000"),
+  // so verify a formatted number is present rather than the literal string "USDC".
+  assert.ok(/\d+\.\d+/.test(msg), `expected a formatted amount in:\n${msg}`);
 });
 
 test("feeSummaryMessage — English labels are not Spanish", () => {
