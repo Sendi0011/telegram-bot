@@ -111,10 +111,10 @@ export function summarizeFees(events: FeeEventInput[]): FeeSummary {
 
 export function feeSummaryMessage(summary: FeeSummary, t: FeeSummaryTemplates = FEE_SUMMARY): string {
   const lines: string[] = [];
-  lines.push(t.heading);
+  lines.push(`*${escapeMd(t.heading)}*`);
 
   if (summary.count === 0 || summary.total === 0n) {
-    lines.push(t.noFees);
+    lines.push(escapeMd(t.noFees));
     return lines.join("\n");
   }
 
@@ -123,7 +123,7 @@ export function feeSummaryMessage(summary: FeeSummary, t: FeeSummaryTemplates = 
 
   if (summary.byContract.length > 0) {
     lines.push("");
-    lines.push(t.byContractHeading);
+    lines.push(`*${escapeMd(t.byContractHeading)}:*`);
     for (const entry of summary.byContract) {
       lines.push(
         `\\- ${escapeMd(shortAddress(entry.contractId))}: ${escapeMd(formatUsdc(entry.total))}`,
@@ -133,7 +133,7 @@ export function feeSummaryMessage(summary: FeeSummary, t: FeeSummaryTemplates = 
 
   if (summary.byRecipient.length > 0) {
     lines.push("");
-    lines.push(t.byRecipientHeading);
+    lines.push(`*${escapeMd(t.byRecipientHeading)}:*`);
     for (const entry of summary.byRecipient) {
       lines.push(
         `\\- ${escapeMd(shortAddress(entry.recipient))}: ${escapeMd(formatUsdc(entry.total))}`,

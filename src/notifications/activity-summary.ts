@@ -94,16 +94,16 @@ export function buildActivitySummary(
 
 export function activitySummaryMessage(summary: ActivitySummary, t: ActivitySummaryTemplates = ACTIVITY_SUMMARY): string {
   const lines: string[] = [
-    t.heading,
-    t.windowLabel(escapeMd(String(summary.window.from)), escapeMd(String(summary.window.to))),
-    `\\- ${t.claimsCreatedLabel}: ${escapeMd(String(summary.claimsCreated))}`,
-    `\\- ${t.claimsChallengedLabel}: ${escapeMd(String(summary.claimsChallenged))}`,
-    `\\- ${t.claimsResolvedLabel}: ${escapeMd(String(summary.claimsResolved))}`,
-    `\\- ${t.squadDepositsLabel}: ${escapeMd(String(summary.squadDeposits))}`,
-    `\\- ${t.squadWithdrawalsLabel}: ${escapeMd(String(summary.squadWithdrawals))}`,
-    `\\- ${t.otherLabel}: ${escapeMd(String(summary.other))}`,
-    `\\- ${t.totalStakeLabel}: ${escapeMd(formatUsdc(summary.totalStake))}`,
-    `\\- ${t.totalDepositVolumeLabel}: ${escapeMd(formatUsdc(summary.totalDepositVolume))}`,
+    `*${escapeMd(t.heading)}*`,
+    `${escapeMd(t.windowLabel)}: ${escapeMd(String(summary.window.from))} — ${escapeMd(String(summary.window.to))}`,
+    `\\- ${escapeMd(t.claimsCreatedLabel)}: ${escapeMd(String(summary.claimsCreated))}`,
+    `\\- ${escapeMd(t.claimsChallengedLabel)}: ${escapeMd(String(summary.claimsChallenged))}`,
+    `\\- ${escapeMd(t.claimsResolvedLabel)}: ${escapeMd(String(summary.claimsResolved))}`,
+    `\\- ${escapeMd(t.squadDepositsLabel)}: ${escapeMd(String(summary.squadDeposits))}`,
+    `\\- ${escapeMd(t.squadWithdrawalsLabel)}: ${escapeMd(String(summary.squadWithdrawals))}`,
+    `\\- ${escapeMd(t.otherLabel)}: ${escapeMd(String(summary.other))}`,
+    `\\- ${escapeMd(t.totalStakeLabel)}: ${escapeMd(formatUsdc(summary.totalStake))}`,
+    `\\- ${escapeMd(t.totalDepositVolumeLabel)}: ${escapeMd(formatUsdc(summary.totalDepositVolume))}`,
   ];
 
   return lines.join("\n");

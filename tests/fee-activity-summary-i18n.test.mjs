@@ -38,6 +38,8 @@ import {
   ES_MESSAGES,
 } from "../dist/i18n.js";
 
+import { escapeMd } from "../dist/notifications/format.js";
+
 // ── Fixtures ─────────────────────────────────────────────────────────────────
 
 const CONTRACT_A = "CAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABSC4";
@@ -79,7 +81,7 @@ test("feeSummaryMessage — English default heading and labels", () => {
     `expected byRecipientHeading in:\n${msg}`);
   // formatUsdc renders amounts without a currency suffix (e.g. "0.8500000"),
   // so verify a formatted number is present rather than the literal string "USDC".
-  assert.ok(/\d+\.\d+/.test(msg), `expected a formatted amount in:\n${msg}`);
+  assert.ok(/\d+\\\.\d+/.test(msg), `expected a MarkdownV2-escaped amount in:\n${msg}`);
 });
 
 test("feeSummaryMessage — English labels are not Spanish", () => {
@@ -112,7 +114,7 @@ test("feeSummaryMessage — no events renders noFees label (English)", () => {
   const summary = summarizeFees([]);
   const msg = feeSummaryMessage(summary);
 
-  assert.ok(msg.includes(EN_MESSAGES.feeSummary.noFees),
+  assert.ok(msg.includes(escapeMd(EN_MESSAGES.feeSummary.noFees)),
     `expected noFees label "${EN_MESSAGES.feeSummary.noFees}" in:\n${msg}`);
   assert.ok(!msg.includes("USDC"), "empty summary must not contain USDC amount");
 });
@@ -121,9 +123,9 @@ test("feeSummaryMessage — no events renders noFees label (Spanish)", () => {
   const summary = summarizeFees([]);
   const msg = feeSummaryMessage(summary, ES_MESSAGES.feeSummary);
 
-  assert.ok(msg.includes(ES_MESSAGES.feeSummary.noFees),
+  assert.ok(msg.includes(escapeMd(ES_MESSAGES.feeSummary.noFees)),
     `expected Spanish noFees label "${ES_MESSAGES.feeSummary.noFees}" in:\n${msg}`);
-  assert.ok(!msg.includes("No fees in window."), "Spanish empty summary must not use English noFees");
+  assert.ok(!msg.includes(escapeMd("No fees in window.")), "Spanish empty summary must not use English noFees");
 });
 
 // ── activity-summary: English default ────────────────────────────────────────
@@ -209,11 +211,8 @@ test("ActivitySummaryTemplates — ES strings differ from EN (real translation)"
   assert.notEqual(es.claimsCreatedLabel, en.claimsCreatedLabel);
   assert.notEqual(es.squadDepositsLabel, en.squadDepositsLabel);
   assert.notEqual(es.totalStakeLabel, en.totalStakeLabel);
-  // windowLabel function: Spanish uses "Período:", English uses "Window:"
-  assert.ok(es.windowLabel("A", "B").includes("Período:"),
-    "Spanish windowLabel must use 'Período:'");
-  assert.ok(en.windowLabel("A", "B").includes("Window:"),
-    "English windowLabel must use 'Window:'");
+  assert.equal(es.windowLabel, "Período", "Spanish windowLabel must be 'Período'");
+  assert.equal(en.windowLabel, "Window", "English windowLabel must be 'Window'");
 });
 
 // ── Messages shape parity (i18n.test.mjs already covers this but confirm here) ──

@@ -440,7 +440,8 @@ export interface ResumeMessages {
 /**
  * Localized labels for the periodic fee-summary digest message.
  * Dynamic USDC amounts and short addresses are supplied by the caller;
- * only the structural labels come from the catalogue.
+ * only the structural labels come from the catalogue. Labels are plain text:
+ * the renderer applies MarkdownV2 escaping and bold markers.
  */
 export interface FeeSummaryTemplates {
   /** Section heading rendered at the top of the message. */
@@ -466,8 +467,8 @@ export interface FeeSummaryTemplates {
 export interface ActivitySummaryTemplates {
   /** Section heading rendered at the top of the message. */
   heading: string;
-  /** Label for the time window line, e.g. "Window: <from> — <to>". */
-  windowLabel(from: string, to: string): string;
+  /** Label for the time window line, rendered as "<label>: <from> — <to>". */
+  windowLabel: string;
   /** Label for claims-created count. */
   claimsCreatedLabel: string;
   /** Label for claims-challenged count. */
@@ -755,19 +756,19 @@ export const NOTIFICATION_PLAIN: NotificationPlainTemplates = {
 // ── Fee summary (English) ────────────────────────────────────────────────────
 
 export const FEE_SUMMARY: FeeSummaryTemplates = {
-  heading: "**Fee summary**",
+  heading: "Fee summary",
   noFees: "No fees in window.",
   totalLabel: "Total",
   eventsLabel: "Events",
-  byContractHeading: "**By contract:**",
-  byRecipientHeading: "**By recipient:**",
+  byContractHeading: "By contract",
+  byRecipientHeading: "By recipient",
 };
 
 // ── Activity summary (English) ───────────────────────────────────────────────
 
 export const ACTIVITY_SUMMARY: ActivitySummaryTemplates = {
-  heading: "**Activity summary**",
-  windowLabel: (from: string, to: string): string => `Window: ${from} — ${to}`,
+  heading: "Activity summary",
+  windowLabel: "Window",
   claimsCreatedLabel: "Claims created",
   claimsChallengedLabel: "Claims challenged",
   claimsResolvedLabel: "Claims resolved",
@@ -797,19 +798,19 @@ export const MIMIR_APP_BUTTON_TEXT = "Open in Mimir";
 // ── Fee summary (Spanish) ────────────────────────────────────────────────────
 
 const ES_FEE_SUMMARY: FeeSummaryTemplates = {
-  heading: "**Resumen de comisiones**",
+  heading: "Resumen de comisiones",
   noFees: "Sin comisiones en el período.",
   totalLabel: "Total",
   eventsLabel: "Eventos",
-  byContractHeading: "**Por contrato:**",
-  byRecipientHeading: "**Por destinatario:**",
+  byContractHeading: "Por contrato",
+  byRecipientHeading: "Por destinatario",
 };
 
 // ── Activity summary (Spanish) ───────────────────────────────────────────────
 
 const ES_ACTIVITY_SUMMARY: ActivitySummaryTemplates = {
-  heading: "**Resumen de actividad**",
-  windowLabel: (from: string, to: string): string => `Período: ${from} — ${to}`,
+  heading: "Resumen de actividad",
+  windowLabel: "Período",
   claimsCreatedLabel: "Reclamaciones creadas",
   claimsChallengedLabel: "Reclamaciones impugnadas",
   claimsResolvedLabel: "Reclamaciones resueltas",
